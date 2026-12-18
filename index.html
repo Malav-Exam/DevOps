@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DevOps Practical: Git, GitHub and Actions</title>
+<meta name="claude:search" content="Dark-theme step-by-step DevOps practical guide for Git, GitHub pull requests and GitHub Actions CI. Four case studies (FitPulse, ShopEase, TripTales, PayLite) with terminal blocks and one-click copy buttons for every command and file.">
+<style>
+:root{--bg:#0c1118;--p:#131a24;--p2:#1a2331;--b:#27324380;--bd:#2a3648;--tx:#d9e1ee;--mu:#8895aa;--ac:#f2a93b;--cy:#5cc8ff;--gr:#4fd18b;--rd:#ff6b6b;--mono:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(130px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 var(--sans)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0c1118f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+.bar{max-width:980px;margin:auto;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.logo{font:600 15px var(--mono);color:var(--ac)}
+.tabs,.sub{display:flex;gap:6px;flex-wrap:wrap}
+button.t,.sub a{font:500 14px var(--sans);color:var(--mu);background:none;border:1px solid var(--bd);border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none}
+button.t:hover,.sub a:hover{color:var(--tx);border-color:var(--mu)}
+button.t.on{color:#1a1204;background:var(--ac);border-color:var(--ac);font-weight:600}
+.subw{max-width:980px;margin:auto;padding:0 18px 10px}
+main{max-width:980px;margin:auto;padding:28px 18px 80px}
+.hero{padding:26px 0 8px}
+h1{font:700 clamp(28px,5vw,44px)/1.15 var(--sans);margin:0 0 10px;letter-spacing:-.02em}
+h1 em{font:500 .6em var(--mono);color:var(--cy);font-style:normal;display:block;margin-bottom:6px}
+.lead{color:var(--mu);max-width:62ch;margin:0 0 6px}
+h2{font:650 26px/1.3 var(--sans);margin:46px 0 4px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h2 .tk{font:500 13px var(--mono);color:var(--ac);border:1px solid var(--ac);border-radius:6px;padding:1px 8px}
+h3{font:600 18px var(--sans);margin:30px 0 8px;display:flex;gap:10px;align-items:baseline}
+h3 span{font:600 13px var(--mono);color:#1a1204;background:var(--cy);border-radius:50%;min-width:24px;height:24px;display:grid;place-items:center}
+.meta{color:var(--mu);font-size:14px;margin:0 0 6px}
+.meta b{color:var(--tx);font-weight:500}
+.q{background:var(--p);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:10px;padding:16px 20px;margin:14px 0}
+.q p{margin:0 0 8px}.q ol{margin:0;padding-left:22px}.q li{margin:4px 0}
+code{font:.88em var(--mono);background:var(--p2);border-radius:5px;padding:1px 6px;color:var(--cy)}
+.blk{background:#0a0e14;border:1px solid var(--bd);border-radius:10px;margin:12px 0;overflow:hidden}
+.bh{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--p2);border-bottom:1px solid var(--bd);font:12.5px var(--mono);color:var(--mu)}
+.bh b{font-weight:400;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#3a4659}
+.cp{font:500 12px var(--sans);color:var(--tx);background:#263246;border:1px solid var(--bd);border-radius:6px;padding:4px 11px;cursor:pointer}
+.cp:hover{background:#31405a}.cp.ok{background:var(--gr);color:#07210f;border-color:var(--gr)}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 var(--mono);color:#c5d0e0;tab-size:2}
+.pr{color:var(--gr)}.cm{color:#fff}.out{color:#8d9bb0}.ad{color:var(--gr)}.rm{color:var(--rd)}
+.chk{background:#4fd18b14;border:1px solid #4fd18b55;border-radius:10px;padding:10px 16px;margin:12px 0;font-size:14.5px}
+.chk::before{content:"✓ Check  ";color:var(--gr);font-weight:700}
+.tip{background:#f2a93b12;border:1px solid #f2a93b55;border-radius:10px;padding:10px 16px;margin:12px 0;font-size:14.5px}
+.tip::before{content:"Tip  ";color:var(--ac);font-weight:700}
+.ui{background:var(--p);border:1px solid var(--bd);border-radius:10px;margin:12px 0;overflow:hidden;font-size:14.5px}
+.ui .u{background:var(--p2);padding:7px 14px;font:12.5px var(--mono);color:var(--mu);border-bottom:1px solid var(--bd)}
+.ui .c{padding:14px 18px}.ui .c div{margin:3px 0}
+.ui small{display:block;color:var(--mu);padding:0 18px 10px;font-size:12.5px}
+.ok-t{color:var(--gr)}.bad-t{color:var(--rd)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+td,th{border:1px solid var(--bd);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--p2)}
+.ex{background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:14px 20px;margin-top:34px}
+.ex h4{margin:0 0 6px;font:600 16px var(--sans);color:var(--ac)}.ex p{margin:5px 0;font-size:14.5px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--gr);color:#07210f;font-weight:600;padding:9px 18px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+#toast.s{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media(max-width:600px){html{scroll-padding-top:170px}pre{font-size:12.5px}}
+</style></head><body>
+<header><div class="bar"><div class="logo">main · practical · devops</div><nav class="tabs" id="tabs" aria-label="Case studies"></nav></div>
+<div class="subw"><nav class="sub" id="sub"></nav></div></header>
+<main>
+<section class="hero"><h1><em>$ git log --oneline --graph --all</em>DevOps Practical: step-by-step execution</h1>
+<p class="lead">Git configuration, remote, feature branches, Pull Requests, merge and a GitHub Actions workflow, solved question by question with the outputs you should see.</p>
+<p class="meta"><b>Prof. Parth D. Joshi</b> · Assistant Professor, LJCCA</p>
+<table><tr><th>Question</th><th>What you do</th><th>Ticket</th></tr>
+<tr><td>Q1</td><td>Configure Git, create the repository, add files and .gitignore, make two commits, create the GitHub repo, add remote, push</td><td>-101</td></tr>
+<tr><td>Q2</td><td>Feature branch, commit, push, Pull Request, review comment, merge, pull, delete branch, history graph</td><td>-102</td></tr>
+<tr><td>Q3</td><td>Workflow YAML in .github/workflows/, push, green run, break a check, red run, restore</td><td>-103</td></tr></table>
+<div class="tip">Commit IDs, usernames and timings will differ on your machine. Check the meaning of the output, not the exact characters. Use your own GitHub username. Every code block has a Copy button: terminal blocks copy only the commands, file blocks copy the whole file.</div></section>
+<div id="app"></div>
+</main><div id="toast">Copied</div>
+<script>
+const C=[
+{k:'fp',co:'FitPulse Gym',p:'FitPulse',r:'fitpulse',d:'a gym-membership portal',dv:'Pruthvi',ld:'Janvi',u:'pruthvi',gh:'pruthvi-dev',em:'pruthvi@fitpulse.in',t:'FP',sec:'.env',af:'plans.html',
+ac:'<!DOCTYPE html>\n<html>\n<head><title>FitPulse Plans</title></head>\n<body>\n<h1>FitPulse Membership Plans</h1>\n<ul>\n<li>Monthly - Rs 1,200</li>\n<li>Quarterly - Rs 3,300</li>\n</ul>\n</body>\n</html>',
+q1a:'plans.html (a page showing monthly and quarterly plans)',h:'88da6b3 4aa45f9 610d7a6 f112be4 fd0b29a 58ed0e2 74d1284',n2:11,
+br:'feature/yearly-plan',ttl:'Yearly plan',fm:'yearly plan',q2t:'add a yearly plan with its price to plans.html',
+ed:[['d','plans.html (edited)','  <li>Quarterly - Rs 3,300</li>\n+ <li>Yearly - Rs 11,000</li>']],stl:'M plans.html',ad:'plans.html',stat:'1 file changed, 1 insertion(+)',cr:''},
+{k:'se',co:'ShopEase Retail',p:'ShopEase',r:'shopease',d:'a kirana-store inventory tracker',dv:'Disha',ld:'Mohit',u:'disha',gh:'disha-dev',em:'disha@shopease.in',t:'SE',sec:'db-password.txt',af:'stock.csv',
+ac:'product,quantity\nRice 5kg,25\nToor Dal 1kg,8\nSugar 1kg,30\nTea 500g,6\nSalt 1kg,40',
+q1a:'stock.csv (five products with their quantities)',h:'555b749 f7fbde8 dc979df 22fbb0d b510860 13c7db7 32db874',n2:6,
+br:'feature/low-stock',ttl:'Low-stock list',fm:'low-stock list',q2t:'add low-stock.md listing the products with quantity below 10',
+ed:[['f','low-stock.md (new file)','# Low-stock products\n\nProducts with quantity below 10:\n- Toor Dal 1kg (8)\n- Tea 500g (6)']],stl:'?? low-stock.md',ad:'low-stock.md',stat:'1 file changed, 6 insertions(+)',cr:'create mode 100644 low-stock.md'},
+{k:'tt',co:'TripTales Travels',p:'TripTales',r:'triptales',d:'a travel-itinerary planner',dv:'Jadav',ld:'Dhara',u:'jadav',gh:'jadav-dev',em:'jadav@triptales.in',t:'TT',sec:'.env',af:'index.html',
+ac:'<!DOCTYPE html>\n<html>\n<head><title>TripTales</title></head>\n<body>\n<h1>TripTales</h1>\n<p>Top destinations:</p>\n<ul>\n<li>Goa</li>\n<li>Manali</li>\n<li>Udaipur</li>\n</ul>\n</body>\n</html>',
+q1a:'index.html (a home page with the app name and three destinations)',h:'b3840ac be1ee21 4f7553d d3ab6ad c5a2796 dd603eb ecb1a8a',n2:13,
+br:'feature/goa-itinerary',ttl:'Goa itinerary',fm:'goa itinerary',q2t:'add goa.md with a three-day Goa plan and link it from index.html',
+ed:[['f','goa.md (new file)','# Goa - 3 day plan\n\nDay 1: North Goa beaches (Baga, Calangute)\nDay 2: Old Goa churches and Panjim\nDay 3: South Goa (Colva, Palolem)'],['d','index.html (edited)','- <li>Goa</li>\n+ <li><a href="goa.md">Goa</a></li>']],stl:'M index.html\n?? goa.md',ad:'goa.md index.html',stat:'2 files changed, 6 insertions(+), 1 deletion(-)',cr:'create mode 100644 goa.md'},
+{k:'pl',co:'PayLite Fintech',p:'PayLite',r:'paylite',d:'a college fee-payment app',dv:'Bhavesh',ld:'Dhyey',u:'bhavesh',gh:'bhavesh-dev',em:'bhavesh@paylite.in',t:'PL',sec:'.env',af:'app.py',
+ac:'course = "BCA"\nfee = 45000\nprint(f"PayLite: fee for {course} is Rs {fee}")',
+q1a:'app.py (a program that prints the fee amount for a course)',h:'8df4bb1 46b79c5 9ba30e6 8ba8934 75794e0 d16bd2a 0ce99d0',n2:3,
+br:'feature/late-fee',ttl:'Late-fee rule',fm:'late-fee rule',q2t:'add fees.md explaining the late-fee rule',
+ed:[['f','fees.md (new file)','# Late-fee rule\n\nFees must be paid by the 10th of the month.\nA late fee of Rs 50 per day is charged after the due date,\nup to a maximum of Rs 1,000.']],stl:'?? fees.md',ad:'fees.md',stat:'1 file changed, 5 insertions(+)',cr:'create mode 100644 fees.md'}];
+const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const blk=(t,b,c)=>`<div class="blk"><div class="bh"><span class="dots"><i></i><i></i><i></i></span><b>${E(t)}</b><button class="cp" data-c="${encodeURIComponent(c)}">Copy</button></div><pre>${b}</pre></div>`;
+const file=(n,c)=>blk(n,E(c),c);
+const diff=(n,t)=>blk(n,t.split('\n').map(l=>`<span class="${l[0]=='+'?'ad':l[0]=='-'?'rm':'out'}">${E(l)}</span>`).join('\n'),t.split('\n').filter(l=>l[0]=='+').map(l=>l.slice(2)).join('\n'));
+const term=(c,dir,x)=>{const k=[];const b=x.split('\n').map(l=>{if(l.startsWith('$ ')){k.push(l.slice(2));return `<span class="pr">${c.u}@devops-lab:${dir}$</span> <span class="cm">${E(l.slice(2))}</span>`}return `<span class="out">${E(l)}</span>`}).join('\n');return blk(`${c.u}@devops-lab: ${dir}`,b,k.join('\n'))};
+const chk=s=>`<div class="chk">${s}</div>`,tip=s=>`<div class="tip">${s}</div>`;
+const step=(n,t,body)=>`<h3><span>${n}</span>${t}</h3>${body}`;
+const ql=a=>'<ol>'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const run=(ok,title,name,n,steps)=>`<div class="ui"><div class="u">github.com/actions · ${name} #${n}</div><div class="c"><div class="${ok?'ok-t':'bad-t'}"><b>${ok?'✓':'✗'} ${E(title)} · main · ${ok?'Success':'Failure'}</b></div>${steps.map(s=>`<div class="${s[0]=='✓'?'ok-t':s[0]=='✗'?'bad-t':''}">${E(s)}</div>`).join('')}</div><small>Illustration of the Actions tab</small></div>`;
+function yml(c){return `name: ${c.p} CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: List project files
+        run: ls -la
+      - name: Check required files
+        run: |
+          test -f README.md || { echo "README.md is missing"; exit 1; }
+          test -f ${c.af} || { echo "${c.af} is missing"; exit 1; }
+      - name: Build message
+        run: echo "${c.p} build passed"`}
+function render(c){
+const t=c.t,H=c.h.split(' '),R=c.r,U=`https://github.com/${c.gh}/${R}.git`,D=`~/${R}`,B=c.br,s=x=>c.p.length&&x;
+const readme=`# ${c.p}\n\n${c.p} is ${c.d} by ${c.co}.`,wf=`.github/workflows/${R}-ci.yml`,sec=c.sec,
+ sc='DB_PASSWORD=Secret@123\nAPI_KEY=sk-test-12345';
+const head=(n,tk)=>`<h2 id="${c.k}-q${n}">Q${n} ${['Version control and GitHub remote','Feature branch, Pull Request and merge','GitHub Actions CI workflow'][n-1]}<span class="tk">${tk}</span></h2>`;
+let h=`<h2 id="${c.k}-top" style="margin-top:20px">${c.co}: ${c.p}<span class="tk">${t}-101 · ${t}-102 · ${t}-103</span></h2>
+<p class="meta">Developer: <b>${c.dv}</b> · Team lead: <b>${c.ld}</b> · GitHub user: <b>${c.gh}</b></p>`;
+// Q1
+h+=head(1,t+'-101')+`<div class="q"><p><b>Case:</b> You are ${c.dv}, a new developer at ${c.co}, building ${c.p}, ${c.d}. Ticket ${t}-101 asks you to put the project under version control and connect it to GitHub.</p>${ql([
+'Configure Git with your name and email, and show that the settings are saved.',
+`Create a folder <code>${R}</code> and turn it into a Git repository.`,
+`Add <code>README.md</code> (project name and one-line description) and ${c.q1a}. Make sure the file <code>${sec}</code> can never be tracked by Git.`,
+'Save the work as two separate, meaningful commits and display the history with one line per commit.',
+`Create an empty GitHub repository <code>${R}</code>, connect it as the remote <code>origin</code>, verify the remote and push the <code>main</code> branch.`])}</div>`;
+h+=step(1,'Configure Git identity','<p>Git stores your name and email in every commit. Set them once with <code>--global</code>, then read them back.</p>'+term(c,'~',`$ git config --global user.name "${c.dv}"\n$ git config --global user.email "${c.em}"\n$ git config --global user.name\n${c.dv}\n$ git config --global user.email\n${c.em}`));
+h+=step(2,'Create the project folder and repository',`<p><code>git branch -M main</code> names the default branch <code>main</code>, the same as GitHub.</p>`+term(c,'~',`$ mkdir ${R}\n$ cd ${R}\n$ git init\nInitialized empty Git repository in ${D}/.git/\n$ git branch -M main\n$ git status\nOn branch main\n\nNo commits yet\n\nnothing to commit (create/copy files and use "git add" to track)`)+chk('"Initialized empty Git repository" and "On branch main" must appear.'));
+h+=step(3,'Add the project files and protect the secret file',`<p>Create the files below in VS Code or any editor. <code>${sec}</code> holds passwords, so it is listed in <code>.gitignore</code> and Git will never track it.</p>`+file('README.md',readme)+file(c.af,c.ac)+file(sec,sc)+file('.gitignore',sec)+term(c,D,`$ ls -a\n.  ..  ${[sec,'.git','.gitignore','README.md',c.af].sort().join('  ')}\n$ cat .gitignore\n${sec}\n$ git status\nOn branch main\n\nNo commits yet\n\nUntracked files:\n  (use "git add <file>..." to include in what will be committed)\n\t.gitignore\n\tREADME.md\n\t${c.af}\n\nnothing added to commit but untracked files present (use "git add" to track)`)+chk(`<code>${sec}</code> is present in the folder (<code>ls -a</code>) but is not listed under "Untracked files". .gitignore is working.`));
+h+=step(4,'Save the work as two meaningful commits','<p>Commit the documentation first, then the application file. Each message starts with the ticket ID.</p>'+term(c,D,`$ git add README.md .gitignore\n$ git commit -m "${t}-101: add README and .gitignore"\n[main (root-commit) ${H[0]}] ${t}-101: add README and .gitignore\n 2 files changed, 4 insertions(+)\n create mode 100644 .gitignore\n create mode 100644 README.md\n$ git add ${c.af}\n$ git commit -m "${t}-101: add ${c.af}"\n[main ${H[1]}] ${t}-101: add ${c.af}\n 1 file changed, ${c.n2} insertions(+)\n create mode 100644 ${c.af}\n$ git log --oneline\n${H[1]} ${t}-101: add ${c.af}\n${H[0]} ${t}-101: add README and .gitignore`));
+h+=step(5,'Create the GitHub repository, add the remote and push',`<p>On GitHub click <b>New repository</b>, name it <code>${R}</code> and leave every "Initialize" box unticked, so the repository is empty. Then connect it as <code>origin</code>, verify and push <code>main</code>.</p><div class="ui"><div class="u">github.com/new</div><div class="c"><div><b>Repository name</b> &nbsp;${c.gh} / ${R}</div><div><b>Description</b> &nbsp;${c.p}: ${c.d}</div><div><b>Visibility</b> &nbsp;◉ Public ○ Private</div><div><b>Initialize with</b> &nbsp;☐ README ☐ .gitignore ☐ License</div></div><small>Illustration of creating an empty repository</small></div>`+term(c,D,`$ git remote add origin ${U}\n$ git remote -v\norigin\t${U} (fetch)\norigin\t${U} (push)\n$ git push -u origin main\nTo ${U}\n * [new branch]      main -> main\nbranch 'main' set up to track 'origin/main'.`)+tip('On the first push GitHub asks you to sign in. Use the browser login window or a Personal Access Token as the password. Your normal GitHub password does not work in the terminal.')+chk(`<code>git remote -v</code> shows origin twice (fetch and push) and the push reports <code>main -> main</code>. On GitHub: two commits and three files, but no secret file.`));
+// Q2
+const ft=`${t}-102: ${c.ttl}`;
+h+=head(2,t+'-102')+`<div class="q"><p><b>Case:</b> ${c.ld}, the team lead, wants the ${c.ttl} feature (ticket ${t}-102). <code>main</code> must always stay stable, so every change has to be reviewed before it is merged.</p>${ql([
+`Create a branch <code>${B}</code> from <code>main</code>.`,`On that branch, ${c.q2t}. Commit with a message that mentions ${t}-102.`,
+`Push the branch and open a Pull Request to <code>main</code> titled "${ft}" with a short description.`,'Review the Pull Request (add one comment) and merge it on GitHub.',
+'Update your local <code>main</code> with the merged work, delete the feature branch locally and on GitHub, and show the history as a graph.'])}</div>`;
+h+=step(1,'Create the feature branch','<p>Never work directly on <code>main</code>. Create and switch in one command.</p>'+term(c,D,`$ git switch -c ${B}\nSwitched to a new branch '${B}'\n$ git branch\n* ${B}\n  main`)+chk('The * in <code>git branch</code> is next to the feature branch.'));
+h+=step(2,'Make the change and commit it',`<p>${c.q2t[0].toUpperCase()+c.q2t.slice(1)}. Commit with a message that mentions ${t}-102.</p>`+c.ed.map(e=>e[0]=='f'?file(e[1],e[2]):diff(e[1],e[2])).join('')+term(c,D,`$ git status --short\n${c.stl}\n$ git add ${c.ad}\n$ git commit -m "${t}-102: ${c.fm}"\n[${B} ${H[2]}] ${t}-102: ${c.fm}\n ${c.stat}${c.cr?'\n '+c.cr:''}`));
+h+=step(3,'Push the branch and open the Pull Request','<p>GitHub then shows a yellow <b>Compare &amp; pull request</b> banner. Click it, check that base is <code>main</code>, and fill in the title and description.</p>'+term(c,D,`$ git push -u origin ${B}\nTo ${U}\n * [new branch]      ${B} -> ${B}\nbranch '${B}' set up to track 'origin/${B}'.`)+`<div class="ui"><div class="u">github.com/${c.gh}/${R}/compare/main...${B}</div><div class="c"><div><b>base:</b> main ← <b>compare:</b> ${B} <span class="ok-t">✓ Able to merge</span></div><div><b>Title</b> &nbsp;${ft}</div><div><b>Description</b> &nbsp;Adds the ${c.ttl.toLowerCase()} feature requested by ${c.ld}. Closes ticket ${t}-102.</div></div><small>Illustration of opening the Pull Request</small></div>`);
+h+=step(4,'Review and merge on GitHub','<p>Open the <b>Files changed</b> tab, add a review comment on the <b>Conversation</b> tab, then click <b>Merge pull request</b>, <b>Confirm merge</b> and <b>Delete branch</b>. GitHub creates a merge commit on <code>main</code>.</p>'+`<div class="ui"><div class="u">github.com/${c.gh}/${R}/pull/1</div><div class="c"><div><b>⇄ Merged · ${ft} #1</b></div><div>${c.ld} commented: Looks good, the change matches ticket ${t}-102. Approving.</div><div class="ok-t">✓ All checks have passed · No conflicts with base branch</div></div><small>Illustration of the review comment and merge</small></div>`);
+h+=step(5,'Update local main, delete the branch and show the graph','<p>Switch back to <code>main</code> and pull the merge commit. Delete the feature branch locally (<code>-d</code>) and on GitHub (<code>--delete</code>).</p>'+term(c,D,`$ git switch main\nSwitched to branch 'main'\nYour branch is up to date with 'origin/main'.\n$ git pull origin main\nFrom ${U.slice(0,-4)}\n * branch            main       -> FETCH_HEAD\n   ${H[1]}..${H[3]}  main       -> origin/main\nUpdating ${H[1]}..${H[3]}\nFast-forward\n ${c.stat}\n$ git branch -d ${B}\nDeleted branch ${B} (was ${H[2]}).\n$ git push origin --delete ${B}\nTo ${U}\n - [deleted]         ${B}\n$ git log --oneline --graph --all\n* ${H[3]} Merge pull request #1 from ${c.gh}/${B}\n|\\\n| * ${H[2]} ${t}-102: ${c.fm}\n|/\n* ${H[1]} ${t}-101: add ${c.af}\n* ${H[0]} ${t}-101: add README and .gitignore`)+chk('The graph must show "Merge pull request #1" with the feature commit on a side line.'));
+// Q3
+h+=head(3,t+'-103')+`<div class="q"><p><b>Case:</b> Before every release, ${c.co} wants each push and Pull Request on <code>main</code> checked automatically (ticket ${t}-103).</p>${ql([
+`Create the workflow file <code>${wf}</code> with the name "${c.p} CI".`,'Run it on every push and pull request to <code>main</code>, on an <code>ubuntu-latest</code> runner.',
+`Steps: check out the code, list the project files, check that <code>README.md</code> and <code>${c.af}</code> exist (the job must fail if either is missing), and print "${c.p} build passed".`,
+`Push the workflow and show a successful run in the Actions tab. Then rename <code>${c.af}</code>, push again and show the failed run.`])}</div>`;
+h+=step(1,'Create the workflow file','<p>Workflows must live in <code>.github/workflows/</code>. YAML uses spaces for indentation, never tabs.</p>'+term(c,D,'$ mkdir -p .github/workflows')+file(wf,yml(c)));
+h+=step(2,'Triggers, runner and steps',`<table><tr><th>Line</th><th>Meaning</th></tr><tr><td><code>name: ${c.p} CI</code></td><td>The workflow name shown in the Actions tab.</td></tr><tr><td><code>on: push / pull_request</code></td><td>Runs on every push and Pull Request to <code>main</code>.</td></tr><tr><td><code>runs-on: ubuntu-latest</code></td><td>A fresh Linux runner provided by GitHub.</td></tr><tr><td><code>actions/checkout@v4</code></td><td>Downloads the repository onto the runner.</td></tr><tr><td><code>test -f … || exit 1</code></td><td>Fails the job if README.md or ${c.af} is missing.</td></tr><tr><td><code>echo "${c.p} build passed"</code></td><td>Prints the success message.</td></tr></table>`);
+h+=step(3,'Push and show the green run','<p>Open the Actions tab. The run starts automatically within a few seconds.</p>'+term(c,D,`$ ls .github/workflows\n${R}-ci.yml\n$ git add ${wf}\n$ git commit -m "${t}-103: add CI workflow"\n[main ${H[4]}] ${t}-103: add CI workflow\n 1 file changed, 25 insertions(+)\n create mode 100644 ${wf}\n$ git push\nTo ${U}\n   ${H[3]}..${H[4]}  main -> main`)+run(1,`${t}-103: add CI workflow`,c.p+' CI',1,['✓ Check out code','✓ List project files','✓ Check required files: all required files present','✓ Build message: '+c.p+' build passed']));
+h+=step(4,'Break a check and show the red run',`<p>Rename <code>${c.af}</code> and push. The "Check required files" step exits with code 1, so the run turns red and the last step is skipped.</p>`+term(c,D,`$ git mv ${c.af} old-${c.af}\n$ git commit -m "${t}-103: test failing check"\n[main ${H[5]}] ${t}-103: test failing check\n 1 file changed, 0 insertions(+), 0 deletions(-)\n rename ${c.af} => old-${c.af} (100%)\n$ git push\nTo ${U}\n   ${H[4]}..${H[5]}  main -> main`)+run(0,`${t}-103: test failing check`,c.p+' CI',2,['✓ Check out code','✓ List project files','✗ Check required files: '+c.af+' is missing','– Build message (skipped)']));
+h+=step(5,'Restore the file','<p>After showing the failure, rename the file back and push. The next run is green again.</p>'+term(c,D,`$ git mv old-${c.af} ${c.af}\n$ git commit -m "${t}-103: restore ${c.af}"\n[main ${H[6]}] ${t}-103: restore ${c.af}\n 1 file changed, 0 insertions(+), 0 deletions(-)\n rename old-${c.af} => ${c.af} (100%)\n$ git push\nTo ${U}\n   ${H[5]}..${H[6]}  main -> main`));
+h+=`<div class="ex"><h4>What the examiner checks</h4><p><b>Q1:</b> git config shows name and email; ${R} has two commits; ${sec} is not on GitHub; <code>git remote -v</code> shows origin.</p><p><b>Q2:</b> PR #1 titled "${ft}" with a review comment, merged into main; feature branch deleted; graph shows the merge.</p><p><b>Q3:</b> <code>${wf}</code> exists; one green and one red run in the Actions tab, with the reason "${c.af} is missing".</p></div>`;
+return h}
+let cur=0;
+const tabs=document.getElementById('tabs'),sub=document.getElementById('sub'),app=document.getElementById('app');
+function show(i){cur=i;const c=C[i];app.innerHTML=render(c);
+tabs.innerHTML=C.map((x,j)=>`<button class="t${j==i?' on':''}" data-i="${j}">${x.p}</button>`).join('');
+sub.innerHTML=[1,2,3].map(n=>`<a href="#${c.k}-q${n}" data-s="${c.k}-q${n}">Q${n} · ${c.t}-10${n}</a>`).join('');}
+tabs.onclick=e=>{const b=e.target.closest('button.t');if(b){show(+b.dataset.i);scrollTo({top:0})}};
+sub.onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();document.getElementById(a.dataset.s).scrollIntoView()}};
+const toast=document.getElementById('toast');
+function flash(b){b.textContent='Copied';b.classList.add('ok');toast.classList.add('s');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok');toast.classList.remove('s')},1400)}
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const t=decodeURIComponent(b.dataset.c);
+const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove();flash(b)};
+if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>flash(b),fb);else fb()});
+show(0);
+</script></body></html>
